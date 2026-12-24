@@ -1,0 +1,1665 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>GALATAMA LEADERBOARD — Pro Edition + Galeri Link</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,600;0,700;1,700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-base: #070d19;
+      --bg-surface: #0f172a;
+      --bg-card: rgba(30, 41, 59, 0.85);
+      --bg-card-hover: rgba(38, 52, 74, 0.96);
+      --border-subtle: rgba(148, 163, 184, 0.18);
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-glow: rgba(56, 189, 248, 0.35);
+      --gold: #fbbf24;
+      --gold-glow: rgba(251, 191, 36, 0.32);
+      --silver: #cbd5e1;
+      --silver-glow: rgba(203, 213, 225, 0.22);
+      --bronze: #f59e0b;
+      --bronze-glow: rgba(217, 119, 6, 0.24);
+      --success: #10b981;
+      --danger: #ef4444;
+      --dock-h: 64px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg-base);
+      background-image:
+        radial-gradient(circle at 50% 0%, rgba(56, 189, 248, 0.14), transparent 55%),
+        radial-gradient(rgba(148, 163, 184, 0.08) 1px, transparent 1px);
+      background-size: 100% 100%, 24px 24px;
+      color: var(--text-main);
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      padding: 12px 18px 20px;
+      overflow-x: hidden;
+      user-select: none;
+    }
+
+    input, textarea, select { user-select: text; -webkit-user-select: text; font-family: inherit; }
+    button { touch-action: manipulation; font-family: inherit; }
+    .hidden { display: none !important; }
+
+    /* OPTIONAL ?only=... ISOLATION MODES */
+    body.only-mode {
+      background: transparent !important;
+      background-image: none !important;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 12px;
+    }
+    body.only-mode > :not(#onlyTargetHost) { display: none !important; }
+    #onlyTargetHost { width: 100%; max-width: 1100px; display: flex; justify-content: center; }
+
+    /* ================= HEADER ================= */
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .header-left { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+    .brand-title-row { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; }
+    .brand-title {
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: 0.7px;
+      text-transform: uppercase;
+      background: linear-gradient(135deg, #ffffff 15%, var(--accent) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 2px 10px var(--accent-glow));
+    }
+
+    .live-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: rgba(239, 68, 68, 0.16);
+      border: 1px solid rgba(239, 68, 68, 0.45);
+      color: #fca5a5;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      letter-spacing: 0.8px;
+    }
+    .live-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #ef4444;
+      box-shadow: 0 0 8px #ef4444;
+      animation: pulse 1.6s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.85); }
+    }
+
+    .meta-strip { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .meta-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: rgba(15, 23, 42, 0.86);
+      border: 1px solid var(--border-subtle);
+      color: #cbd5e1;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 7px;
+    }
+    .meta-pill strong { color: var(--accent); }
+
+    /* TIMER BOX */
+    .timer-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 11px;
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.96), rgba(30, 41, 59, 0.92));
+      border: 2px solid rgba(16, 185, 129, 0.6);
+      padding: 8px 14px;
+      border-radius: 14px;
+      box-shadow: 0 6px 22px rgba(0, 0, 0, 0.45), 0 0 14px rgba(16, 185, 129, 0.16);
+    }
+    .timer-box.warning { border-color: var(--gold); box-shadow: 0 0 22px var(--gold-glow); }
+    .timer-box.locked { border-color: rgba(251, 191, 36, 0.65); }
+    .timer-box.expired {
+      border-color: var(--danger);
+      background: linear-gradient(135deg, rgba(69, 10, 10, 0.88), rgba(15, 23, 42, 0.96));
+    }
+    .timer-display {
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: 30px;
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: 1.5px;
+      min-width: 88px;
+      line-height: 1;
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+      cursor: pointer;
+    }
+    .timer-box.expired .timer-display { color: #fca5a5; }
+    .timer-meta-col { display: flex; flex-direction: column; align-items: flex-start; gap: 5px; }
+    .timer-status-tag {
+      font-size: 9.5px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 5px;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      background: rgba(16, 185, 129, 0.2);
+      color: #6ee7b7;
+    }
+    .timer-box.locked .timer-status-tag { background: rgba(251, 191, 36, 0.2); color: #fde047; }
+    .timer-box.expired .timer-status-tag { background: rgba(239, 68, 68, 0.3); color: #fca5a5; }
+    .timer-btns { display: flex; align-items: center; gap: 5px; }
+    .t-btn {
+      background: rgba(30, 41, 59, 0.94);
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      color: #e2e8f0;
+      border-radius: 7px;
+      padding: 5px 9px;
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+      min-height: 30px;
+    }
+    .t-btn:hover { border-color: var(--accent); color: #fff; }
+
+    /* HEADER RIGHT BUTTONS */
+    .header-right { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+    .btn-header {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-surface);
+      color: var(--text-main);
+      padding: 6px 11px;
+      border-radius: 10px;
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: 0.16s;
+    }
+    .btn-header:hover { border-color: var(--accent); transform: translateY(-1px); }
+    .btn-guide { background: rgba(251, 191, 36, 0.14); border-color: rgba(251, 191, 36, 0.42); color: #fde68a; }
+    .btn-custom { background: rgba(56, 189, 248, 0.16); border-color: rgba(56, 189, 248, 0.45); color: #7dd3fc; }
+    .btn-history { background: rgba(99, 102, 241, 0.16); border-color: rgba(99, 102, 241, 0.42); color: #c7d2fe; }
+    .btn-reset { background: rgba(239, 68, 68, 0.14); border-color: rgba(239, 68, 68, 0.42); color: #fca5a5; }
+
+    /* DESKTOP NAV TABS */
+    .desktop-nav {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid var(--border-subtle);
+      padding: 5px;
+      border-radius: 12px;
+      margin-bottom: 12px;
+      width: fit-content;
+      flex-wrap: wrap;
+    }
+    .nav-tab {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text-muted);
+      font-size: 12.5px;
+      font-weight: 800;
+      padding: 7px 14px;
+      border-radius: 9px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: 0.16s;
+    }
+    .nav-tab:hover { color: #e2e8f0; background: rgba(30, 41, 59, 0.65); }
+    .nav-tab.active {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.24), rgba(56, 189, 248, 0.08));
+      border-color: rgba(56, 189, 248, 0.55);
+      color: #fff;
+      box-shadow: 0 2px 12px var(--accent-glow);
+    }
+
+    /* MARQUEE */
+    .marquee-bar {
+      width: 100%;
+      background: rgba(15, 23, 42, 0.88);
+      border: 1px solid rgba(56, 189, 248, 0.26);
+      border-radius: 9px;
+      padding: 6px 11px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      overflow: hidden;
+    }
+    .marquee-label {
+      background: var(--accent);
+      color: #070d19;
+      font-size: 10px;
+      font-weight: 900;
+      padding: 2px 7px;
+      border-radius: 5px;
+      flex-shrink: 0;
+    }
+    .marquee-track { flex: 1; overflow: hidden; white-space: nowrap; }
+    .marquee-content {
+      display: inline-block;
+      padding-left: 100%;
+      font-size: 12px;
+      font-weight: 700;
+      color: #e2e8f0;
+      animation: marqueeScroll 24s linear infinite;
+    }
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-100%); }
+    }
+
+    /* LOCK BANNER */
+    .lock-banner {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      background: rgba(251, 191, 36, 0.14);
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      color: #fde68a;
+      padding: 7px 12px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+    .lock-banner.visible { display: flex; }
+    .lock-banner.expired-mode { background: rgba(239, 68, 68, 0.18); border-color: rgba(239, 68, 68, 0.55); color: #fecaca; }
+
+    /* VIEWS */
+    .view-section { display: none; flex-direction: column; flex: 1; }
+    .view-section.active { display: flex; }
+
+    /* ================= VIEW 1: LEADERBOARD ================= */
+    .podium-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.18fr 1fr;
+      gap: 12px;
+      align-items: end;
+      margin-bottom: 12px;
+      padding-top: 8px;
+      width: 100%;
+    }
+    .podium-slot { position: relative; border-radius: 15px; padding: 12px 12px 10px; }
+    .podium-1 {
+      background: linear-gradient(135deg, rgba(30, 41, 59, 0.96), rgba(15, 23, 42, 0.98));
+      border: 1.5px solid var(--gold);
+      box-shadow: 0 0 26px var(--gold-glow);
+      padding-top: 15px;
+      padding-bottom: 14px;
+      margin-bottom: 10px;
+    }
+    .podium-2 {
+      background: linear-gradient(135deg, rgba(30, 41, 59, 0.9), rgba(15, 23, 42, 0.95));
+      border: 1.5px solid rgba(203, 213, 225, 0.65);
+      box-shadow: 0 0 18px var(--silver-glow);
+    }
+    .podium-3 {
+      background: linear-gradient(135deg, rgba(30, 41, 59, 0.9), rgba(15, 23, 42, 0.95));
+      border: 1.5px solid rgba(217, 119, 6, 0.68);
+      box-shadow: 0 0 18px var(--bronze-glow);
+    }
+    .podium-tag {
+      position: absolute;
+      top: -10px;
+      left: 14px;
+      font-size: 9.5px;
+      font-weight: 800;
+      padding: 2px 9px;
+      border-radius: 999px;
+      text-transform: uppercase;
+    }
+    .podium-1 .podium-tag { background: linear-gradient(135deg, #f59e0b, #fbbf24); color: #0f172a; }
+    .podium-2 .podium-tag { background: linear-gradient(135deg, #e2e8f0, #94a3b8); color: #0f172a; }
+    .podium-3 .podium-tag { background: linear-gradient(135deg, #f59e0b, #b45309); color: #fff; }
+    .podium-slot .player-row { background: transparent; border: none; padding: 2px 0; }
+
+    .columns-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px 14px;
+      align-content: start;
+      width: 100%;
+    }
+    .player-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 7px 10px;
+    }
+    .player-row.flash-score { animation: scoreFlash 0.65s ease; }
+    @keyframes scoreFlash {
+      0% { box-shadow: 0 0 0 0 var(--accent); border-color: var(--accent); }
+      50% { box-shadow: 0 0 18px var(--accent-glow); background: rgba(56, 189, 248, 0.22); }
+      100% { box-shadow: none; }
+    }
+    .row-main { display: flex; align-items: center; gap: 8px; flex: 1; min-width: 0; }
+    .rank-badge {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Chakra Petch', sans-serif;
+      font-weight: 700;
+      font-size: 13px;
+      flex-shrink: 0;
+      background: rgba(56, 189, 248, 0.16);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      color: var(--accent);
+    }
+    .rank-1 { width: 34px; height: 34px; font-size: 16px; background: linear-gradient(135deg, #fbbf24, #d97706); border: none; color: #0f172a; }
+    .rank-2 { width: 30px; height: 30px; font-size: 14px; background: linear-gradient(135deg, #e2e8f0, #94a3b8); border: none; color: #0f172a; }
+    .rank-3 { width: 30px; height: 30px; font-size: 14px; background: linear-gradient(135deg, #f59e0b, #b45309); border: none; color: #fff; }
+
+    .identity-col { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1; }
+    .player-name-text { font-size: 14px; font-weight: 800; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .player-name-text.empty { color: #64748b; font-style: italic; font-weight: 600; }
+    .player-meta-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .meta-tt { font-size: 11px; color: #7dd3fc; font-weight: 600; }
+    .meta-pay {
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 5px;
+      background: rgba(16, 185, 129, 0.16);
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      color: #6ee7b7;
+      text-transform: uppercase;
+    }
+    .meta-pay.is-bin { background: rgba(251, 191, 36, 0.2); border-color: var(--gold); color: var(--gold); }
+
+    .score-group { display: flex; align-items: center; gap: 7px; flex-shrink: 0; }
+    .score-display {
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--gold);
+      min-width: 30px;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      cursor: pointer;
+    }
+    .podium-1 .score-display { font-size: 24px; }
+    .btn-plus {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: none;
+      background: linear-gradient(135deg, var(--accent), #0284c7);
+      color: #070d19;
+      font-size: 19px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .btn-plus:disabled { background: #334155; color: #64748b; cursor: not-allowed; }
+
+    /* ================= VIEW 2: GALERI LINK (LIKE SCREENSHOT!) ================= */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .gallery-card {
+      background: rgba(15, 23, 42, 0.92);
+      border: 1px solid rgba(56, 189, 248, 0.24);
+      border-radius: 15px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-width: 0;
+    }
+    .gallery-card.span-2 { grid-column: span 2; }
+    .gallery-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .gallery-title {
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-open-tab {
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      color: #7dd3fc;
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 4px 9px;
+      border-radius: 7px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .checker-stage {
+      border-radius: 11px;
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      background-color: #0b1220;
+      background-image:
+        linear-gradient(45deg, rgba(255, 255, 255, 0.045) 25%, transparent 25%),
+        linear-gradient(-45deg, rgba(255, 255, 255, 0.045) 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, rgba(255, 255, 255, 0.045) 75%),
+        linear-gradient(-45deg, transparent 75%, rgba(255, 255, 255, 0.045) 75%);
+      background-size: 18px 18px;
+      background-position: 0 0, 0 9px, 9px -9px, -9px 0;
+      padding: 12px;
+      min-height: 195px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .url-bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: #070d19;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      border-radius: 9px;
+      padding: 5px 6px 5px 10px;
+    }
+    .url-input {
+      flex: 1;
+      min-width: 0;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: #94a3b8;
+      font-size: 11px;
+      font-weight: 600;
+    }
+    .btn-copy {
+      background: var(--accent);
+      color: #070d19;
+      border: none;
+      border-radius: 7px;
+      padding: 6px 11px;
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    /* MINI PREVIEW STYLES */
+    .mini-lb-wrap { width: 100%; display: flex; flex-direction: column; gap: 7px; }
+    .mini-pod { display: grid; grid-template-columns: 1fr 1.15fr 1fr; gap: 6px; align-items: end; }
+    .mini-pod-box {
+      border-radius: 10px;
+      padding: 7px 6px;
+      text-align: center;
+      background: rgba(30, 41, 59, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      min-width: 0;
+    }
+    .mini-pod-box.p1 { border-color: var(--gold); padding: 10px 6px; box-shadow: 0 0 14px var(--gold-glow); }
+    .mini-pod-box .mp-tag { font-size: 8.5px; font-weight: 800; color: var(--gold); }
+    .mini-pod-box .mp-name { font-size: 10px; font-weight: 700; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px; }
+    .mini-pod-box .mp-pts { font-family: 'Chakra Petch', sans-serif; font-size: 12px; font-weight: 700; color: var(--gold); }
+    .mini-rows { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
+    .mini-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 5px;
+      background: rgba(30, 41, 59, 0.85);
+      border: 1px solid var(--border-subtle);
+      border-radius: 7px;
+      padding: 4px 7px;
+      font-size: 10px;
+      min-width: 0;
+    }
+    .mini-row span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .mini-row b { color: var(--gold); font-family: 'Chakra Petch', sans-serif; }
+
+    /* ================= VIEW 3: CONTROLLER ================= */
+    .ctrl-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 12px; align-items: start; }
+    .card {
+      background: rgba(15, 23, 42, 0.94);
+      border: 1px solid var(--border-subtle);
+      border-radius: 15px;
+      padding: 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+    .sec-label { font-size: 10.5px; font-weight: 800; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.6px; display: flex; justify-content: space-between; align-items: center; }
+    .qp-strip { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
+    .qp-strip::-webkit-scrollbar { display: none; }
+    .qp-chip {
+      flex-shrink: 0;
+      padding: 7px 11px;
+      border-radius: 9px;
+      border: 1px solid var(--border-subtle);
+      background: rgba(30, 41, 59, 0.8);
+      color: #e2e8f0;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .qp-chip.selected { background: rgba(56, 189, 248, 0.24); border-color: var(--accent); color: #fff; }
+    .form-input {
+      width: 100%;
+      background: #1e293b;
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      border-radius: 9px;
+      padding: 9px 11px;
+      color: #fff;
+      font-size: 14px;
+      font-weight: 600;
+      outline: none;
+    }
+    .form-input:focus { border-color: var(--accent); }
+    .pill-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .choice-btn {
+      padding: 11px 10px;
+      border-radius: 10px;
+      border: 1.5px solid rgba(148, 163, 184, 0.28);
+      background: rgba(15, 23, 42, 0.9);
+      color: #cbd5e1;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      min-height: 46px;
+    }
+    .choice-btn.selected { background: rgba(56, 189, 248, 0.26); border-color: var(--accent); color: #fff; }
+    .choice-btn.var-on { color: #070d19; border-color: transparent; }
+    .combo-badge {
+      display: inline-block;
+      width: fit-content;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(251, 191, 36, 0.18);
+      border: 1px solid rgba(251, 191, 36, 0.5);
+      color: var(--gold);
+    }
+    .preview-box {
+      background: rgba(30, 41, 59, 0.88);
+      border: 1px solid var(--border-subtle);
+      border-radius: 11px;
+      padding: 10px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .btn-gas {
+      width: 100%;
+      padding: 13px;
+      min-height: 50px;
+      border-radius: 11px;
+      border: none;
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: #062118;
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-gas:disabled { background: #334155; color: #64748b; cursor: not-allowed; }
+    .quick-row { display: grid; grid-template-columns: 1fr 1fr 1.2fr; gap: 7px; }
+    .btn-corr {
+      padding: 9px 7px;
+      border-radius: 9px;
+      border: 1px solid rgba(239, 68, 68, 0.4);
+      background: rgba(239, 68, 68, 0.14);
+      color: #fca5a5;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .btn-bin {
+      padding: 9px 7px;
+      border-radius: 9px;
+      border: 1px solid rgba(251, 191, 36, 0.5);
+      background: rgba(251, 191, 36, 0.16);
+      color: #fde68a;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .btn-corr:disabled, .btn-bin:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    /* ================= VIEW 4: CARI PESERTA ================= */
+    .roster-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 10px; }
+    .roster-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 13px;
+      padding: 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .roster-top { display: flex; align-items: center; gap: 8px; }
+    .roster-row2 { display: grid; grid-template-columns: 1fr 90px; gap: 7px; }
+    .roster-actions { display: grid; grid-template-columns: 1.4fr 1fr; gap: 7px; }
+    .btn-primary { background: var(--accent); color: #070d19; border: none; border-radius: 9px; padding: 9px 12px; font-size: 12.5px; font-weight: 800; cursor: pointer; }
+    .btn-secondary { background: #1e293b; color: #e2e8f0; border: 1px solid var(--border-subtle); border-radius: 9px; padding: 9px 12px; font-size: 12.5px; font-weight: 700; cursor: pointer; }
+    .btn-danger { background: rgba(239, 68, 68, 0.18); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.45); border-radius: 9px; padding: 9px 12px; font-size: 12.5px; font-weight: 800; cursor: pointer; }
+
+    /* ================= TOAST ================= */
+    .toast-container {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 1500;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      pointer-events: none;
+      width: calc(100vw - 24px);
+      max-width: 420px;
+    }
+    .score-toast {
+      width: 100%;
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.98), rgba(30, 41, 59, 0.97));
+      border: 1.5px solid var(--accent);
+      border-bottom: 4px solid var(--gold);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.8), 0 0 22px var(--accent-glow);
+      border-radius: 14px;
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .toast-name { font-size: 15px; font-weight: 800; color: #fff; }
+    .toast-detail { font-size: 11.5px; color: var(--text-muted); font-weight: 600; }
+    .toast-pts { font-family: 'Chakra Petch', sans-serif; font-size: 26px; font-weight: 700; color: var(--gold); }
+
+    /* ================= MOBILE BOTTOM DOCK ================= */
+    .mobile-dock {
+      display: none;
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 950;
+      background: rgba(9, 15, 29, 0.96);
+      backdrop-filter: blur(14px);
+      border-top: 1px solid rgba(148, 163, 184, 0.24);
+      padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+    }
+    .dock-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: #94a3b8;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      padding: 6px 2px;
+      border-radius: 11px;
+      min-height: 48px;
+      cursor: pointer;
+    }
+    .dock-btn.active { background: rgba(56, 189, 248, 0.2); border-color: rgba(56, 189, 248, 0.45); color: #fff; }
+    .dock-icon { font-size: 18px; line-height: 1; }
+    .dock-label { font-size: 10px; font-weight: 800; }
+
+    /* ================= MODALS ================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 7, 18, 0.8);
+      backdrop-filter: blur(4px);
+      z-index: 1200;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      background: #0f172a;
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      border-radius: 16px;
+      width: 100%;
+      max-width: 560px;
+      max-height: 88dvh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .modal-head {
+      padding: 13px 16px;
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .modal-head h2 { font-family: 'Chakra Petch', sans-serif; font-size: 17px; color: var(--accent); }
+    .modal-body { padding: 14px 16px; overflow-y: auto; display: flex; flex-direction: column; gap: 11px; }
+    .modal-foot { padding: 12px 16px; border-top: 1px solid var(--border-subtle); display: flex; justify-content: flex-end; gap: 8px; }
+    .history-item {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      background: rgba(30, 41, 59, 0.65);
+      padding: 8px 11px;
+      border-radius: 8px;
+      font-size: 12px;
+      border-left: 3px solid var(--accent);
+    }
+    .history-time { font-size: 10.5px; color: var(--text-muted); white-space: nowrap; }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+
+    /* ================= RESPONSIVE ================= */
+    @media (max-width: 1060px) {
+      .gallery-grid { grid-template-columns: 1fr 1fr; }
+      .gallery-card.span-2 { grid-column: span 1; }
+      .ctrl-grid { grid-template-columns: 1fr; }
+      .podium-grid { grid-template-columns: 1fr; gap: 16px; }
+      .podium-1 { order: 1; margin-bottom: 0; }
+      .podium-2 { order: 2; }
+      .podium-3 { order: 3; }
+      .columns-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 767px) {
+      body { padding: 10px 12px calc(var(--dock-h) + 22px + env(safe-area-inset-bottom)); }
+      header { flex-direction: column; align-items: stretch; gap: 9px; }
+      .brand-title { font-size: 20px; }
+      .header-right, .desktop-nav { display: none; }
+      .timer-box { width: 100%; }
+      .gallery-grid { grid-template-columns: 1fr; }
+      .mini-rows { grid-template-columns: 1fr; }
+      .mobile-dock { display: grid; }
+      .modal-backdrop { align-items: flex-end; padding: 0; }
+      .modal-box { border-radius: 20px 20px 0 0; max-width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div id="onlyTargetHost" class="hidden"></div>
+
+  <!-- HEADER -->
+  <header>
+    <div class="header-left">
+      <div class="brand-title-row">
+        <h1 class="brand-title" id="uiTitle">GALATAMA PAK BENG</h1>
+        <span class="live-badge"><span class="live-dot"></span> LIVE</span>
+      </div>
+      <div class="meta-strip">
+        <span class="meta-pill">🎯 SESI: <strong id="uiSession">SESI 1 • MALAM</strong></span>
+        <span class="meta-pill">📍 LOKASI: <strong id="uiLocation">SPOT UTAMA</strong></span>
+      </div>
+    </div>
+
+    <div class="timer-box locked" id="timerBox">
+      <div class="timer-display" id="timerDisplay" title="Klik untuk atur durasi menit">30:00</div>
+      <div class="timer-meta-col">
+        <span class="timer-status-tag" id="timerStatusTag">STANDBY</span>
+        <div class="timer-btns">
+          <button type="button" class="t-btn" id="btnTimerToggle">▶ START</button>
+          <button type="button" class="t-btn" id="btnTimerReset" title="Reset Timer">↺</button>
+          <button type="button" class="t-btn" id="btnTimerSet" title="Set Menit">⏱</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="header-right">
+      <button type="button" class="btn-header btn-custom" id="btnOpenCustom">⚙ CUSTOM</button>
+      <button type="button" class="btn-header btn-history" id="btnOpenHistory">📜 RIWAYAT (<span id="historyCount">0</span>)</button>
+      <button type="button" class="btn-header btn-reset" id="btnOpenReset">↺ RESET</button>
+    </div>
+  </header>
+
+  <!-- DESKTOP MODULE TABS -->
+  <nav class="desktop-nav" aria-label="Navigasi Modul">
+    <button type="button" class="nav-tab active" data-view="gallery">🔗 Galeri Link</button>
+    <button type="button" class="nav-tab" data-view="leaderboard">🏆 Leaderboard</button>
+    <button type="button" class="nav-tab" data-view="controller">🎮 Controller Poin</button>
+    <button type="button" class="nav-tab" data-view="search">🔍 Cari Peserta</button>
+  </nav>
+
+  <!-- LOCK BANNER -->
+  <div class="lock-banner visible" id="lockBanner">
+    🔒 TIMER BELUM JALAN (STANDBY)! Klik ▶ START pada Timer untuk membuka input poin.
+  </div>
+
+  <!-- VIEW 1: GALERI LINK (LIKE SCREENSHOT, ORIGINAL INDEX.HTML STYLE) -->
+  <section class="view-section active" id="view-gallery">
+    <div class="gallery-grid">
+      <!-- 1. KLASEMEN PODIUM + GRID -->
+      <article class="gallery-card span-2">
+        <div class="gallery-head">
+          <div class="gallery-title">🏆 Klasemen Podium + Grid</div>
+          <button type="button" class="btn-open-tab" data-solo="leaderboard">↗ Buka Tab</button>
+        </div>
+        <div class="checker-stage" id="preview-leaderboard"></div>
+        <div class="url-bar">
+          <input class="url-input" id="url-leaderboard" readonly />
+          <button type="button" class="btn-copy" data-copy="url-leaderboard">SALIN</button>
+        </div>
+      </article>
+
+      <!-- 2. TIMER PERTANDINGAN -->
+      <article class="gallery-card">
+        <div class="gallery-head">
+          <div class="gallery-title">⏱ Timer Pertandingan</div>
+          <button type="button" class="btn-open-tab" data-solo="timer">↗ Buka Tab</button>
+        </div>
+        <div class="checker-stage" id="preview-timer"></div>
+        <div class="url-bar">
+          <input class="url-input" id="url-timer" readonly />
+          <button type="button" class="btn-copy" data-copy="url-timer">SALIN</button>
+        </div>
+      </article>
+
+      <!-- 3. POP-UP NOTIF TOAST -->
+      <article class="gallery-card">
+        <div class="gallery-head">
+          <div class="gallery-title">🔔 Pop-up Notif Toast</div>
+          <div style="display:flex;gap:5px;">
+            <button type="button" class="btn-open-tab" id="btnTestToast">▶ Tes</button>
+            <button type="button" class="btn-open-tab" data-solo="toast">↗ Buka Tab</button>
+          </div>
+        </div>
+        <div class="checker-stage" id="preview-toast"></div>
+        <div class="url-bar">
+          <input class="url-input" id="url-toast" readonly />
+          <button type="button" class="btn-copy" data-copy="url-toast">SALIN</button>
+        </div>
+      </article>
+
+      <!-- 4. PODIUM TOP 3 SAJA -->
+      <article class="gallery-card">
+        <div class="gallery-head">
+          <div class="gallery-title">👑 Podium Top 3 Saja</div>
+          <button type="button" class="btn-open-tab" data-solo="podium">↗ Buka Tab</button>
+        </div>
+        <div class="checker-stage" id="preview-podium"></div>
+        <div class="url-bar">
+          <input class="url-input" id="url-podium" readonly />
+          <button type="button" class="btn-copy" data-copy="url-podium">SALIN</button>
+        </div>
+      </article>
+
+      <!-- 5. TEKS BERJALAN MARQUEE -->
+      <article class="gallery-card">
+        <div class="gallery-head">
+          <div class="gallery-title">📢 Teks Berjalan (Aturan)</div>
+          <button type="button" class="btn-open-tab" data-solo="marquee">↗ Buka Tab</button>
+        </div>
+        <div class="checker-stage" id="preview-marquee"></div>
+        <div class="url-bar">
+          <input class="url-input" id="url-marquee" readonly />
+          <button type="button" class="btn-copy" data-copy="url-marquee">SALIN</button>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- VIEW 2: FULL LEADERBOARD -->
+  <section class="view-section" id="view-leaderboard">
+    <div class="marquee-bar">
+      <span class="marquee-label">INFO ATURAN</span>
+      <div class="marquee-track">
+        <div class="marquee-content" id="uiMarqueeText"></div>
+      </div>
+    </div>
+    <div class="podium-grid" id="podiumContainer"></div>
+    <div class="columns-grid" id="leaderboardColumns"></div>
+  </section>
+
+  <!-- VIEW 3: CONTROLLER INPUT POIN -->
+  <section class="view-section" id="view-controller">
+    <div class="ctrl-grid">
+      <div class="card">
+        <div class="sec-label">
+          <span>1. Pilih Peserta</span>
+          <button type="button" class="btn-open-tab" data-view="search">🔍 Cari →</button>
+        </div>
+        <div class="qp-strip" id="quickPlayers"></div>
+        <select class="form-input" id="playerSelect"></select>
+        <div class="preview-box">
+          <div style="min-width:0;">
+            <div style="font-size:15.5px;font-weight:800;" id="spName">Slot #1</div>
+            <div style="font-size:11.5px;color:var(--text-muted);" id="spSub">Rank #1</div>
+          </div>
+          <div style="font-family:'Chakra Petch',sans-serif;font-size:28px;font-weight:700;color:var(--gold);cursor:pointer;" id="spScore">0</div>
+        </div>
+        <div class="sec-label"><span>2. Tier / Base Poin</span></div>
+        <div class="pill-grid" id="baseGrid"></div>
+        <div class="sec-label"><span>3. Varian (Bisa Kombo)</span></div>
+        <div class="pill-grid" id="varGrid"></div>
+        <div id="comboSlot"></div>
+      </div>
+
+      <div class="card">
+        <div class="sec-label"><span>4. Tambah Poin</span></div>
+        <div class="preview-box">
+          <span style="font-size:12.5px;color:var(--text-muted);" id="formulaText">Pilih tier atau varian</span>
+          <span style="font-family:'Chakra Petch',sans-serif;font-size:26px;font-weight:700;color:var(--gold);" id="totalScore">+0</span>
+        </div>
+        <button type="button" class="btn-gas" id="btnGas">⚡ GAS TAMBAH POIN</button>
+        <div class="quick-row">
+          <button type="button" class="btn-corr" data-adj="-1">-1 Koreksi</button>
+          <button type="button" class="btn-corr" data-adj="-2">-2 Koreksi</button>
+          <button type="button" class="btn-bin" id="btnQuickBin">⭐ BIN (+2)</button>
+        </div>
+        <div class="sec-label" style="margin-top:4px;"><span>Riwayat Terbaru</span></div>
+        <div id="miniLog" style="display:flex;flex-direction:column;gap:6px;"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIEW 4: CARI PESERTA -->
+  <section class="view-section" id="view-search">
+    <div class="card" style="margin-bottom:10px;">
+      <input class="form-input" id="searchInput" placeholder="🔍 Cari nama Roblox, @TikTok, BIN, atau #slot..." />
+      <div class="qp-strip" id="filterStrip">
+        <button type="button" class="qp-chip selected" data-filter="all">Semua</button>
+        <button type="button" class="qp-chip" data-filter="named">Ada Nama</button>
+        <button type="button" class="qp-chip" data-filter="scored">Skor &gt; 0</button>
+        <button type="button" class="qp-chip" data-filter="bin">BIN</button>
+      </div>
+    </div>
+    <div class="roster-grid" id="rosterGrid"></div>
+  </section>
+
+  <!-- MOBILE BOTTOM DOCK -->
+  <nav class="mobile-dock">
+    <button type="button" class="dock-btn active" data-view="gallery"><span class="dock-icon">🔗</span><span class="dock-label">Galeri</span></button>
+    <button type="button" class="dock-btn" data-view="leaderboard"><span class="dock-icon">🏆</span><span class="dock-label">Papan</span></button>
+    <button type="button" class="dock-btn" data-view="controller"><span class="dock-icon">🎮</span><span class="dock-label">Kontrol</span></button>
+    <button type="button" class="dock-btn" data-view="search"><span class="dock-icon">🔍</span><span class="dock-label">Cari</span></button>
+  </nav>
+
+  <!-- TOAST -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- MODAL: SOLO PREVIEW -->
+  <div class="modal-backdrop" id="soloModal">
+    <div class="modal-box" style="max-width:720px;">
+      <div class="modal-head">
+        <h2 id="soloModalTitle">Preview Terpisah</h2>
+        <button type="button" class="btn-open-tab" data-close="soloModal">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="checker-stage" id="soloModalStage" style="min-height:240px;"></div>
+        <div class="url-bar">
+          <input class="url-input" id="soloModalUrl" readonly />
+          <button type="button" class="btn-copy" data-copy="soloModalUrl">SALIN</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: TIMER -->
+  <div class="modal-backdrop" id="timerModal">
+    <div class="modal-box" style="max-width:380px;">
+      <div class="modal-head"><h2>⏱ Atur Durasi Timer</h2><button type="button" class="btn-open-tab" data-close="timerModal">✕</button></div>
+      <div class="modal-body">
+        <input type="number" inputmode="numeric" min="1" max="300" class="form-input" id="inputTimerMin" />
+        <div class="qp-strip">
+          <button type="button" class="qp-chip" data-tpreset="10">10m</button>
+          <button type="button" class="qp-chip" data-tpreset="15">15m</button>
+          <button type="button" class="qp-chip" data-tpreset="30">30m</button>
+          <button type="button" class="qp-chip" data-tpreset="60">60m</button>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn-secondary" data-close="timerModal">Batal</button>
+        <button type="button" class="btn-primary" id="btnSaveTimer">Terapkan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: HISTORY -->
+  <div class="modal-backdrop" id="historyModal">
+    <div class="modal-box">
+      <div class="modal-head"><h2>📜 Riwayat Poin &amp; BIN</h2><button type="button" class="btn-open-tab" data-close="historyModal">✕</button></div>
+      <div class="modal-body" id="historyList"></div>
+      <div class="modal-foot" style="justify-content:space-between;">
+        <button type="button" class="btn-danger" id="btnClearHistory">Hapus Riwayat</button>
+        <button type="button" class="btn-primary" data-close="historyModal">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: CUSTOM -->
+  <div class="modal-backdrop" id="customModal">
+    <div class="modal-box">
+      <div class="modal-head"><h2>⚙ Custom Event &amp; Aturan</h2><button type="button" class="btn-open-tab" data-close="customModal">✕</button></div>
+      <div class="modal-body">
+        <input class="form-input" id="cfgTitle" placeholder="Judul Leaderboard" />
+        <div class="two-col">
+          <input class="form-input" id="cfgSession" placeholder="Nama Sesi" />
+          <input class="form-input" id="cfgLocation" placeholder="Lokasi / Spot" />
+        </div>
+        <input class="form-input" id="cfgMarquee" placeholder="Teks Berjalan (Aturan)" />
+        <div class="two-col">
+          <input type="number" class="form-input" id="cfgCombo2" placeholder="Bonus Kombo 2" />
+          <input type="number" class="form-input" id="cfgCombo3" placeholder="Bonus Kombo 3+" />
+        </div>
+        <div class="two-col">
+          <input type="number" class="form-input" id="cfgBinBonus" placeholder="Bonus BIN" />
+          <input type="number" class="form-input" id="cfgSlots" min="3" max="40" placeholder="Jumlah Slot" />
+        </div>
+        <label style="display:flex;align-items:center;gap:8px;font-size:13px;"><input type="checkbox" id="cfgSound" style="width:16px;height:16px;"> Suara Centring saat poin masuk</label>
+        <label style="display:flex;align-items:center;gap:8px;font-size:13px;"><input type="checkbox" id="cfgToast" style="width:16px;height:16px;"> Toast notifikasi saat poin masuk</label>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn-secondary" data-close="customModal">Batal</button>
+        <button type="button" class="btn-primary" id="btnSaveCustom">💾 Simpan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: RESET -->
+  <div class="modal-backdrop" id="resetModal">
+    <div class="modal-box" style="max-width:380px;">
+      <div class="modal-head"><h2>↺ Reset Sesi Ini?</h2><button type="button" class="btn-open-tab" data-close="resetModal">✕</button></div>
+      <div class="modal-body"><p style="font-size:13px;color:var(--text-muted);line-height:1.5;">Semua skor peserta dan riwayat poin akan direset. Pengaturan CUSTOM tetap aman.</p></div>
+      <div class="modal-foot">
+        <button type="button" class="btn-secondary" data-close="resetModal">Batal</button>
+        <button type="button" class="btn-danger" id="btnConfirmReset">Ya, Reset</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'galatama_pro_galeri_v1';
+      const CHANNEL_NAME = 'galatama_pro_galeri_sync_v1';
+      const ONLY_MODE = (new URLSearchParams(location.search).get('only') || '').toLowerCase();
+
+      const DEFAULT_STATE = {
+        config: {
+          title: 'GALATAMA PAK BENG',
+          session: 'SESI 1 • MALAM',
+          location: 'SPOT UTAMA',
+          marquee: 'ATURAN POIN: Legend +1 • Mitos +3 • Secret +5 • Varian Mutasi (+1) / Big (+1) / Shiny (+2) • Kombo 2 (+1) • Kombo 3 (+3) • Ketik BIN di PAY otomatis bonus poin!',
+          accent: '#38bdf8',
+          totalSlots: 19,
+          soundEnabled: true,
+          toastEnabled: true,
+          combo2Bonus: 1,
+          combo3Bonus: 3,
+          binKeyword: 'BIN',
+          binBonus: 2,
+          timerMinutes: 30,
+          variants: [
+            { id: 'v_mutasi', label: 'Mutasi', points: 1, color: '#38bdf8' },
+            { id: 'v_big', label: 'Big', points: 1, color: '#10b981' },
+            { id: 'v_shiny', label: 'Shiny', points: 2, color: '#f472b6' }
+          ],
+          baseTiers: [
+            { label: 'Legend (+1)', points: 1 },
+            { label: 'Mitos (+3)', points: 3 },
+            { label: 'Secret (+5)', points: 5 }
+          ]
+        },
+        timer: { remainingSeconds: 30 * 60, running: false, expired: false, targetEndTime: null },
+        players: Array.from({ length: 19 }, (_, i) => ({
+          id: 'p_' + (i + 1),
+          tiktok: '',
+          roblox: '',
+          payNote: '',
+          binAwarded: false,
+          score: 0
+        })),
+        history: [],
+        lastToast: null
+      };
+
+      let channel = null;
+      try { if (typeof BroadcastChannel !== 'undefined') channel = new BroadcastChannel(CHANNEL_NAME); } catch (e) {}
+
+      let state = loadState();
+      let activeView = 'gallery';
+      let selectedPid = state.players[0] ? state.players[0].id : null;
+      let selectedBase = -1;
+      let selectedVars = new Set();
+      let searchQ = '';
+      let filterMode = 'all';
+      let soloWidget = null;
+      let lastFlashedId = null;
+      let audioCtx = null;
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const p = JSON.parse(raw);
+            return {
+              ...DEFAULT_STATE,
+              ...p,
+              config: { ...DEFAULT_STATE.config, ...(p.config || {}) },
+              timer: { ...DEFAULT_STATE.timer, ...(p.timer || {}) },
+              players: Array.isArray(p.players) && p.players.length ? p.players : DEFAULT_STATE.players,
+              history: Array.isArray(p.history) ? p.history : []
+            };
+          }
+        } catch (e) {}
+        return JSON.parse(JSON.stringify(DEFAULT_STATE));
+      }
+
+      function saveState() {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+        if (channel) { try { channel.postMessage({ type: 'sync', state }); } catch (e) {} }
+      }
+
+      if (channel) {
+        channel.onmessage = (e) => {
+          if (e.data && e.data.type === 'sync' && e.data.state) {
+            state = e.data.state;
+            renderAll();
+          }
+        };
+      }
+
+      function esc(s) { return String(s || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+      function getSorted() { return [...state.players].sort((a, b) => (Number(b.score) || 0) - (Number(a.score) || 0)); }
+      function getName(p, rank) { return (p && (p.roblox || p.tiktok)) ? (p.roblox || p.tiktok) : `Slot #${rank}`; }
+      function getRem() {
+        if (state.timer.running && state.timer.targetEndTime) return Math.max(0, Math.ceil((state.timer.targetEndTime - Date.now()) / 1000));
+        return Math.max(0, Math.floor(Number(state.timer.remainingSeconds) || 0));
+      }
+      function fmtMS(sec) {
+        const s = Math.max(0, Math.floor(sec));
+        return `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+      }
+      function isAllowed() { return Boolean(state.timer.running && getRem() > 0 && !state.timer.expired); }
+
+      function playSound(combo) {
+        if (!state.config.soundEnabled) return;
+        try {
+          if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+          const now = audioCtx.currentTime;
+          const o = audioCtx.createOscillator();
+          const g = audioCtx.createGain();
+          o.type = combo ? 'triangle' : 'sine';
+          o.frequency.setValueAtTime(combo ? 1046 : 1174, now);
+          o.frequency.exponentialRampToValueAtTime(combo ? 1568 : 1760, now + 0.14);
+          g.gain.setValueAtTime(0.001, now);
+          g.gain.exponentialRampToValueAtTime(0.14, now + 0.02);
+          g.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+          o.connect(g); g.connect(audioCtx.destination);
+          o.start(now); o.stop(now + 0.27);
+        } catch (e) {}
+      }
+
+      function showToast(name, delta, detail) {
+        if (!state.config.toastEnabled) return;
+        const c = document.getElementById('toastContainer');
+        const el = document.createElement('div');
+        el.className = 'score-toast';
+        const sign = delta > 0 ? '+' : '';
+        el.innerHTML = `<div><div class="toast-name">${esc(name)}</div><div class="toast-detail">${esc(detail)}</div></div><div class="toast-pts">${sign}${delta}</div>`;
+        c.appendChild(el);
+        while (c.children.length > 2) c.removeChild(c.firstChild);
+        setTimeout(() => el.remove(), 2400);
+      }
+
+      function notice(msg) {
+        const c = document.getElementById('toastContainer');
+        const el = document.createElement('div');
+        el.className = 'score-toast';
+        el.innerHTML = `<div class="toast-name" style="font-size:13.5px;">${esc(msg)}</div><div style="font-size:18px;">✓</div>`;
+        c.appendChild(el);
+        while (c.children.length > 2) c.removeChild(c.firstChild);
+        setTimeout(() => el.remove(), 2000);
+      }
+
+      /* BUILD STANDALONE PREVIEW HTML (FOR GALERI LINK & ?only=...) */
+      function buildPreviewHtml(kind) {
+        const sorted = getSorted();
+        if (kind === 'leaderboard') {
+          const pod = [
+            { p: sorted[1], tag: '🥈 #2', cls: '' },
+            { p: sorted[0], tag: '👑 #1', cls: 'p1' },
+            { p: sorted[2], tag: '🥉 #3', cls: '' }
+          ].map(({ p, tag, cls }) => `<div class="mini-pod-box ${cls}"><div class="mp-tag">${tag}</div><div class="mp-name">${esc(p ? getName(p, 1) : 'Kosong')}</div><div class="mp-pts">${Number(p ? p.score : 0)}</div></div>`).join('');
+          const rows = sorted.slice(3, 9).map((p, i) => `<div class="mini-row"><span>#${i + 4} ${esc(getName(p, i + 4))}</span><b>${Number(p.score) || 0}</b></div>`).join('');
+          return `<div class="mini-lb-wrap"><div class="mini-pod">${pod}</div><div class="mini-rows">${rows}</div></div>`;
+        }
+        if (kind === 'podium') {
+          const pod = [
+            { p: sorted[1], tag: '🥈 #2', cls: '' },
+            { p: sorted[0], tag: '👑 #1', cls: 'p1' },
+            { p: sorted[2], tag: '🥉 #3', cls: '' }
+          ].map(({ p, tag, cls }) => `<div class="mini-pod-box ${cls}"><div class="mp-tag">${tag}</div><div class="mp-name">${esc(p ? getName(p, 1) : 'Kosong')}</div><div class="mp-pts">${Number(p ? p.score : 0)}</div></div>`).join('');
+          return `<div class="mini-pod" style="width:100%;">${pod}</div>`;
+        }
+        if (kind === 'timer') {
+          const rem = getRem();
+          const tag = rem <= 0 || state.timer.expired ? 'HABIS' : (state.timer.running ? 'RUNNING' : 'STANDBY');
+          const cls = rem <= 0 || state.timer.expired ? 'expired' : (state.timer.running ? '' : 'locked');
+          return `<div class="timer-box ${cls}"><div class="timer-display">${fmtMS(rem)}</div><span class="timer-status-tag">${tag}</span></div>`;
+        }
+        if (kind === 'toast') {
+          const t = state.lastToast || { name: 'Slot #1', delta: 5, detail: 'Secret + Big (Tes)' };
+          return `<div class="score-toast" style="max-width:320px;"><div><div class="toast-name">${esc(t.name)}</div><div class="toast-detail">${esc(t.detail)}</div></div><div class="toast-pts">${t.delta > 0 ? '+' : ''}${t.delta}</div></div>`;
+        }
+        if (kind === 'marquee') {
+          return `<div class="marquee-bar" style="margin:0;"><span class="marquee-label">INFO ATURAN</span><div class="marquee-track"><div class="marquee-content">${esc(state.config.marquee)}</div></div></div>`;
+        }
+        return '';
+      }
+
+      function renderGallery() {
+        const base = (location.origin && location.origin !== 'null') ? (location.origin + location.pathname) : 'index.html';
+        ['leaderboard', 'timer', 'toast', 'podium', 'marquee'].forEach(k => {
+          const el = document.getElementById('preview-' + k);
+          if (el) el.innerHTML = buildPreviewHtml(k);
+          const inp = document.getElementById('url-' + k);
+          if (inp) inp.value = `${base}?only=${k}`;
+        });
+        if (soloWidget) {
+          document.getElementById('soloModalStage').innerHTML = buildPreviewHtml(soloWidget);
+          document.getElementById('soloModalUrl').value = `${base}?only=${soloWidget}`;
+        }
+      }
+
+      function updateTimerUI() {
+        const rem = getRem();
+        if (state.timer.running && rem <= 0) {
+          state.timer.running = false; state.timer.expired = true; state.timer.remainingSeconds = 0; state.timer.targetEndTime = null;
+          saveState();
+        }
+        document.getElementById('timerDisplay').textContent = fmtMS(rem);
+        const box = document.getElementById('timerBox');
+        const tag = document.getElementById('timerStatusTag');
+        const btn = document.getElementById('btnTimerToggle');
+        const ban = document.getElementById('lockBanner');
+        box.classList.remove('warning', 'locked', 'expired');
+        ban.classList.remove('visible', 'expired-mode');
+
+        if (rem <= 0 || state.timer.expired) {
+          box.classList.add('expired'); tag.textContent = 'HABIS'; btn.textContent = '▶ START';
+          ban.textContent = '🔒 WAKTU HABIS! Atur ulang timer untuk membuka input poin.';
+          ban.classList.add('visible', 'expired-mode');
+        } else if (!state.timer.running) {
+          box.classList.add('locked'); tag.textContent = 'STANDBY'; btn.textContent = '▶ START';
+          ban.textContent = '🔒 TIMER BELUM JALAN (STANDBY)! Klik ▶ START pada Timer untuk membuka input poin.';
+          ban.classList.add('visible');
+        } else {
+          if (rem <= 60) box.classList.add('warning');
+          tag.textContent = 'RUNNING'; btn.textContent = '⏸ PAUSE';
+        }
+        const ok = isAllowed();
+        document.getElementById('btnGas').disabled = !ok;
+        document.querySelectorAll('[data-adj]').forEach(b => b.disabled = !ok);
+        document.getElementById('btnQuickBin').disabled = !ok;
+        if (activeView === 'gallery') {
+          const tp = document.getElementById('preview-timer');
+          if (tp) tp.innerHTML = buildPreviewHtml('timer');
+        }
+      }
+
+      function buildRowHtml(p, rank) {
+        const rCls = rank === 1 ? 'rank-1' : rank === 2 ? 'rank-2' : rank === 3 ? 'rank-3' : '';
+        const name = (p.roblox || p.tiktok || '').trim();
+        const isBin = (p.payNote || '').trim().toUpperCase() === (state.config.binKeyword || 'BIN').toUpperCase();
+        return `
+          <div class="player-row" data-row-id="${p.id}">
+            <div class="row-main">
+              <div class="rank-badge ${rCls}">${rank}</div>
+              <div class="identity-col">
+                <div class="player-name-text ${name ? '' : 'empty'}">${esc(name || 'Slot #' + rank)}</div>
+                ${(p.tiktok || p.payNote) ? `<div class="player-meta-row">${p.tiktok ? `<span class="meta-tt">🎵 ${esc(p.tiktok)}</span>` : ''}${p.payNote ? `<span class="meta-pay ${isBin ? 'is-bin' : ''}">${esc(p.payNote)}</span>` : ''}</div>` : ''}
+              </div>
+            </div>
+            <div class="score-group">
+              <span class="score-display" data-jump="${p.id}">${Number(p.score) || 0}</span>
+              <button type="button" class="btn-plus" ${isAllowed() ? '' : 'disabled'} data-jump="${p.id}">+</button>
+            </div>
+          </div>`;
+      }
+
+      function renderLeaderboard() {
+        const sorted = getSorted();
+        let pHtml = '';
+        if (sorted[1]) pHtml += `<div class="podium-slot podium-2"><span class="podium-tag">🥈 RUNNER UP #2</span>${buildRowHtml(sorted[1], 2)}</div>`;
+        if (sorted[0]) pHtml += `<div class="podium-slot podium-1"><span class="podium-tag">👑 JUARA #1 LEADER</span>${buildRowHtml(sorted[0], 1)}</div>`;
+        if (sorted[2]) pHtml += `<div class="podium-slot podium-3"><span class="podium-tag">🥉 JUARA #3</span>${buildRowHtml(sorted[2], 3)}</div>`;
+        document.getElementById('podiumContainer').innerHTML = pHtml;
+        document.getElementById('leaderboardColumns').innerHTML = sorted.slice(3).map((p, i) => buildRowHtml(p, i + 4)).join('');
+        if (lastFlashedId) {
+          const el = document.querySelector(`#view-leaderboard [data-row-id="${lastFlashedId}"]`);
+          if (el) { el.classList.add('flash-score'); setTimeout(() => el.classList.remove('flash-score'), 650); }
+          lastFlashedId = null;
+        }
+      }
+
+      function calcBuilder() {
+        const tier = selectedBase >= 0 ? state.config.baseTiers[selectedBase] : null;
+        const vars = state.config.variants.filter(v => selectedVars.has(v.id));
+        let total = (tier ? Number(tier.points) : 0) + vars.reduce((s, v) => s + Number(v.points), 0);
+        let combo = '';
+        if (vars.length >= 3) { total += Number(state.config.combo3Bonus) || 0; combo = `${vars.length}x COMBO (+${state.config.combo3Bonus})`; }
+        else if (vars.length === 2) { total += Number(state.config.combo2Bonus) || 0; combo = `DOUBLE COMBO (+${state.config.combo2Bonus})`; }
+        const parts = [];
+        if (tier) parts.push(tier.label);
+        vars.forEach(v => parts.push(v.label));
+        if (combo) parts.push(combo);
+        return { total, combo, isCombo: vars.length >= 2, summary: parts.length ? parts.join(' + ') : 'Pilih tier / varian' };
+      }
+
+      function applyPoints(pid, delta, reason, isCombo) {
+        if (!isAllowed()) { notice('Timer belum RUNNING!'); return; }
+        const p = state.players.find(x => x.id === pid);
+        if (!p) return;
+        p.score = Math.max(0, (Number(p.score) || 0) + delta);
+        lastFlashedId = pid;
+        const nm = getName(p, 1);
+        const t = new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+        state.history.unshift({ text: `${nm} (${delta > 0 ? '+' : ''}${delta} • ${reason}) → Total: ${p.score}`, time: t });
+        if (state.history.length > 60) state.history.pop();
+        state.lastToast = { name: nm, delta, detail: reason };
+        playSound(isCombo);
+        showToast(nm, delta, reason);
+        saveState();
+        renderAll();
+      }
+
+      function renderController() {
+        const sorted = getSorted();
+        if (!sorted.some(p => p.id === selectedPid) && sorted[0]) selectedPid = sorted[0].id;
+        document.getElementById('quickPlayers').innerHTML = sorted.slice(0, 8).map((p, i) => `<button type="button" class="qp-chip ${p.id === selectedPid ? 'selected' : ''}" data-sel="${p.id}">#${i + 1} ${esc(getName(p, i + 1))} (${Number(p.score) || 0})</button>`).join('');
+        document.getElementById('playerSelect').innerHTML = sorted.map((p, i) => `<option value="${p.id}" ${p.id === selectedPid ? 'selected' : ''}>#${i + 1} — ${esc(getName(p, i + 1))} (${Number(p.score) || 0} pts)</option>`).join('');
+        const idx = sorted.findIndex(p => p.id === selectedPid);
+        const cur = sorted[idx] || sorted[0];
+        if (cur) {
+          document.getElementById('spName').textContent = getName(cur, idx + 1);
+          document.getElementById('spSub').textContent = `Rank #${idx + 1}${cur.tiktok ? ' • ' + cur.tiktok : ''}${cur.payNote ? ' • ' + cur.payNote.toUpperCase() : ''}`;
+          document.getElementById('spScore').textContent = String(Number(cur.score) || 0);
+        }
+        document.getElementById('baseGrid').innerHTML = `<button type="button" class="choice-btn ${selectedBase === -1 ? 'selected' : ''}" data-base="-1">None (0)</button>` +
+          state.config.baseTiers.map((t, i) => `<button type="button" class="choice-btn ${selectedBase === i ? 'selected' : ''}" data-base="${i}">${esc(t.label)}</button>`).join('');
+        document.getElementById('varGrid').innerHTML = state.config.variants.map(v => {
+          const on = selectedVars.has(v.id);
+          return `<button type="button" class="choice-btn ${on ? 'var-on' : ''}" style="${on ? 'background:' + v.color : ''}" data-var="${v.id}">${esc(v.label)} (+${v.points})</button>`;
+        }).join('');
+        const res = calcBuilder();
+        document.getElementById('comboSlot').innerHTML = res.combo ? `<span class="combo-badge">🔥 ${esc(res.combo)}</span>` : '';
+        document.getElementById('formulaText').textContent = res.summary;
+        document.getElementById('totalScore').textContent = `${res.total > 0 ? '+' : ''}${res.total}`;
+        document.getElementById('btnQuickBin').textContent = `⭐ BIN (+${Number(state.config.binBonus) || 0})`;
+        document.getElementById('miniLog').innerHTML = state.history.slice(0, 4).map(h => `<div class="history-item"><span>${esc(h.text)}</span><span class="history-time">${esc(h.time)}</span></div>`).join('') || '<div style="font-size:12px;color:var(--text-muted);">Belum ada aktivitas poin.</div>';
+      }
+
+      function renderSearch() {
+        const sorted = getSorted();
+        const q = searchQ.trim().toLowerCase();
+        const filtered = sorted.map((p, i) => ({ p, rank: i + 1 })).filter(({ p, rank }) => {
+          const named = (p.roblox || p.tiktok || '').trim() !== '';
+          if (filterMode === 'named' && !named) return false;
+          if (filterMode === 'scored' && (Number(p.score) || 0) <= 0) return false;
+          if (filterMode === 'bin' && (p.payNote || '').trim().toUpperCase() !== 'BIN') return false;
+          if (q && !`${p.roblox} ${p.tiktok} ${p.payNote} #${rank}`.toLowerCase().includes(q)) return false;
+          return true;
+        });
+        document.getElementById('rosterGrid').innerHTML = filtered.map(({ p, rank }) => `
+          <div class="roster-card">
+            <div class="roster-top">
+              <div class="rank-badge">${rank}</div>
+              <input class="form-input" style="padding:7px 9px;font-size:13px;" placeholder="Roblox #${rank}" value="${esc(p.roblox)}" data-pid="${p.id}" data-field="roblox" />
+              <span style="font-family:'Chakra Petch',sans-serif;font-size:20px;font-weight:700;color:var(--gold);">${Number(p.score) || 0}</span>
+            </div>
+            <div class="roster-row2">
+              <input class="form-input" style="padding:7px 9px;font-size:12.5px;" placeholder="@TikTok" value="${esc(p.tiktok)}" data-pid="${p.id}" data-field="tiktok" />
+              <input class="form-input" style="padding:7px 9px;font-size:12px;text-align:center;text-transform:uppercase;" placeholder="PAY/BIN" value="${esc(p.payNote)}" data-pid="${p.id}" data-field="payNote" />
+            </div>
+            <div class="roster-actions">
+              <button type="button" class="btn-primary" data-jump="${p.id}">🎮 Input Poin</button>
+              <button type="button" class="btn-secondary" data-qbin="${p.id}">⭐ +BIN</button>
+            </div>
+          </div>`).join('') || '<div style="color:var(--text-muted);padding:16px;">Tidak ada peserta cocok.</div>';
+      }
+
+      function renderAll() {
+        if (ONLY_MODE && ['leaderboard', 'podium', 'timer', 'toast', 'marquee'].includes(ONLY_MODE)) {
+          document.body.classList.add('only-mode');
+          const host = document.getElementById('onlyTargetHost');
+          host.classList.remove('hidden');
+          host.innerHTML = buildPreviewHtml(ONLY_MODE);
+          return;
+        }
+        document.getElementById('uiTitle').textContent = state.config.title;
+        document.getElementById('uiSession').textContent = state.config.session;
+        document.getElementById('uiLocation').textContent = state.config.location;
+        document.getElementById('uiMarqueeText').textContent = state.config.marquee;
+        document.getElementById('historyCount').textContent = String(state.history.length);
+        updateTimerUI();
+        renderGallery();
+        renderLeaderboard();
+        renderController();
+        renderSearch();
+      }
+
+      function switchView(v) {
+        activeView = v;
+        document.querySelectorAll('.view-section').forEach(s => s.classList.remove('active'));
+        document.getElementById('view-' + v).classList.add('active');
+        document.querySelectorAll('[data-view]').forEach(b => b.classList.toggle('active', b.dataset.view === v));
+        renderAll();
+      }
+
+      function copyUrl(id) {
+        const inp = document.getElementById(id);
+        if (!inp) return;
+        const ok = () => notice('Link berhasil disalin!');
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(inp.value).then(ok).catch(() => { inp.select(); try { document.execCommand('copy'); } catch (e) {} ok(); });
+        } else { inp.select(); try { document.execCommand('copy'); } catch (e) {} ok(); }
+      }
+
+      /* LISTENERS */
+      document.getElementById('btnTimerToggle').addEventListener('click', () => {
+        const rem = getRem();
+        if (rem <= 0) { document.getElementById('inputTimerMin').value = state.config.timerMinutes || 30; document.getElementById('timerModal').classList.add('open'); return; }
+        if (state.timer.running) { state.timer.remainingSeconds = rem; state.timer.running = false; state.timer.targetEndTime = null; }
+        else { state.timer.running = true; state.timer.expired = false; state.timer.remainingSeconds = rem; state.timer.targetEndTime = Date.now() + rem * 1000; }
+        saveState(); updateTimerUI(); renderLeaderboard();
+      });
+      document.getElementById('btnTimerReset').addEventListener('click', () => {
+        state.timer = { remainingSeconds: (Number(state.config.timerMinutes) || 30) * 60, running: false, expired: false, targetEndTime: null };
+        saveState(); updateTimerUI(); renderLeaderboard(); notice('Timer direset');
+      });
+      document.getElementById('btnTimerSet').addEventListener('click', () => {
+        document.getElementById('inputTimerMin').value = Math.ceil(getRem() / 60) || state.config.timerMinutes || 30;
+        document.getElementById('timerModal').classList.add('open');
+      });
+      document.getElementById('timerDisplay').addEventListener('click', () => document.getElementById('btnTimerSet').click());
+      document.getElementById('btnSaveTimer').addEventListener('click', () => {
+        const m = Math.min(300, Math.max(1, Math.round(Number(document.getElementById('inputTimerMin').value) || 30)));
+        state.config.timerMinutes = m;
+        state.timer = { remainingSeconds: m * 60, running: false, expired: false, targetEndTime: null };
+        saveState(); document.getElementById('timerModal').classList.remove('open'); renderAll(); notice(`Timer ${m}:00 siap!`);
+      });
+
+      document.getElementById('btnOpenHistory').addEventListener('click', () => {
+        document.getElementById('historyList').innerHTML = state.history.map(h => `<div class="history-item"><span>${esc(h.text)}</span><span class="history-time">${esc(h.time)}</span></div>`).join('') || '<div style="color:var(--text-muted);text-align:center;padding:16px;">Belum ada aktivitas poin.</div>';
+        document.getElementById('historyModal').classList.add('open');
+      });
+      document.getElementById('btnClearHistory').addEventListener('click', () => {
+        state.history = []; saveState(); document.getElementById('historyModal').classList.remove('open'); renderAll();
+      });
+
+      document.getElementById('btnOpenCustom').addEventListener('click', () => {
+        document.getElementById('cfgTitle').value = state.config.title;
+        document.getElementById('cfgSession').value = state.config.session;
+        document.getElementById('cfgLocation').value = state.config.location;
+        document.getElementById('cfgMarquee').value = state.config.marquee;
+        document.getElementById('cfgCombo2').value = state.config.combo2Bonus;
+        document.getElementById('cfgCombo3').value = state.config.combo3Bonus;
+        document.getElementById('cfgBinBonus').value = state.config.binBonus;
+        document.getElementById('cfgSlots').value = state.players.length;
+        document.getElementById('cfgSound').checked = Boolean(state.config.soundEnabled);
+        document.getElementById('cfgToast').checked = Boolean(state.config.toastEnabled);
+        document.getElementById('customModal').classList.add('open');
+      });
+      document.getElementById('btnSaveCustom').addEventListener('click', () => {
+        state.config.title = document.getElementById('cfgTitle').value.trim() || 'GALATAMA PAK BENG';
+        state.config.session = document.getElementById('cfgSession').value.trim() || 'SESI 1';
+        state.config.location = document.getElementById('cfgLocation').value.trim() || 'SPOT UTAMA';
+        state.config.marquee = document.getElementById('cfgMarquee').value.trim();
+        state.config.combo2Bonus = Number(document.getElementById('cfgCombo2').value) || 0;
+        state.config.combo3Bonus = Number(document.getElementById('cfgCombo3').value) || 0;
+        state.config.binBonus = Number(document.getElementById('cfgBinBonus').value) || 0;
+        state.config.soundEnabled = document.getElementById('cfgSound').checked;
+        state.config.toastEnabled = document.getElementById('cfgToast').checked;
+        const sl = Math.min(40, Math.max(3, Number(document.getElementById('cfgSlots').value) || 19));
+        while (state.players.length < sl) state.players.push({ id: 'p_' + (state.players.length + 1), tiktok: '', roblox: '', payNote: '', binAwarded: false, score: 0 });
+        if (state.players.length > sl) state.players = state.players.slice(0, sl);
+        saveState(); document.getElementById('customModal').classList.remove('open'); renderAll(); notice('Pengaturan disimpan!');
+      });
+
+      document.getElementById('btnOpenReset').addEventListener('click', () => document.getElementById('resetModal').classList.add('open'));
+      document.getElementById('btnConfirmReset').addEventListener('click', () => {
+        state.players = Array.from({ length: state.config.totalSlots || 19 }, (_, i) => ({ id: 'p_' + (i + 1), tiktok: '', roblox: '', payNote: '', binAwarded: false, score: 0 }));
+        state.history = []; state.lastToast = null; selectedPid = state.players[0].id;
+        saveState(); document.getElementById('resetModal').classList.remove('open'); renderAll(); notice('Sesi direset!');
+      });
+
+      document.getElementById('btnTestToast').addEventListener('click', () => {
+        const p = getSorted()[0];
+        state.lastToast = { name: getName(p, 1), delta: 6, detail: 'Secret + Big + Mutasi (Tes)' };
+        playSound(true); renderGallery(); notice('Simulasi Toast di preview!');
+      });
+
+      document.getElementById('playerSelect').addEventListener('change', (e) => { selectedPid = e.target.value; renderController(); });
+      document.getElementById('btnGas').addEventListener('click', () => {
+        const res = calcBuilder();
+        if (selectedBase < 0 && selectedVars.size === 0) { notice('Pilih tier atau varian!'); return; }
+        applyPoints(selectedPid, res.total, res.summary, res.isCombo);
+        selectedBase = -1; selectedVars.clear(); renderController();
+      });
+      document.getElementById('btnQuickBin').addEventListener('click', () => {
+        const p = state.players.find(x => x.id === selectedPid);
+        if (!p) return;
+        p.payNote = state.config.binKeyword || 'BIN';
+        applyPoints(selectedPid, Number(state.config.binBonus) || 0, 'Auto BIN', false);
+      });
+      document.getElementById('searchInput').addEventListener('input', (e) => { searchQ = e.target.value; renderSearch(); });
+
+      document.addEventListener('click', (e) => {
+        const vw = e.target.closest('[data-view]');
+        if (vw) { switchView(vw.dataset.view); return; }
+        const cp = e.target.closest('[data-copy]');
+        if (cp) { copyUrl(cp.dataset.copy); return; }
+        const solo = e.target.closest('[data-solo]');
+        if (solo) {
+          soloWidget = solo.dataset.solo;
+          document.getElementById('soloModalTitle').textContent = `Preview Widget: ${soloWidget.toUpperCase()}`;
+          document.getElementById('soloModal').classList.add('open');
+          renderGallery();
+          return;
+        }
+        const cl = e.target.closest('[data-close]');
+        if (cl) {
+          document.getElementById(cl.dataset.close).classList.remove('open');
+          if (cl.dataset.close === 'soloModal') soloWidget = null;
+          return;
+        }
+        const tp = e.target.closest('[data-tpreset]');
+        if (tp) { document.getElementById('inputTimerMin').value = tp.dataset.tpreset; return; }
+        const sel = e.target.closest('[data-sel]');
+        if (sel) { selectedPid = sel.dataset.sel; renderController(); return; }
+        const b = e.target.closest('[data-base]');
+        if (b) { const i = Number(b.dataset.base); selectedBase = selectedBase === i ? -1 : i; renderController(); return; }
+        const vr = e.target.closest('[data-var]');
+        if (vr) { const id = vr.dataset.var; if (selectedVars.has(id)) selectedVars.delete(id); else selectedVars.add(id); renderController(); return; }
+        const adj = e.target.closest('[data-adj]');
+        if (adj && !adj.disabled) { applyPoints(selectedPid, Number(adj.dataset.adj), 'Koreksi Cepat', false); return; }
+        const fl = e.target.closest('[data-filter]');
+        if (fl) {
+          filterMode = fl.dataset.filter;
+          document.querySelectorAll('[data-filter]').forEach(x => x.classList.toggle('selected', x === fl));
+          renderSearch(); return;
+        }
+        const jmp = e.target.closest('[data-jump]');
+        if (jmp) { selectedPid = jmp.dataset.jump; switchView('controller'); return; }
+        const qb = e.target.closest('[data-qbin]');
+        if (qb) {
+          const p = state.players.find(x => x.id === qb.dataset.qbin);
+          if (p) { p.payNote = state.config.binKeyword || 'BIN'; applyPoints(p.id, Number(state.config.binBonus) || 0, 'Auto BIN', false); }
+        }
+      });
+
+      document.addEventListener('change', (e) => {
+        const pid = e.target.dataset && e.target.dataset.pid;
+        const field = e.target.dataset && e.target.dataset.field;
+        if (!pid || !field) return;
+        const p = state.players.find(x => x.id === pid);
+        if (!p) return;
+        p[field] = String(e.target.value || '').trim();
+        saveState();
+        renderAll();
+      });
+
+      renderAll();
+      setInterval(() => {
+        if (ONLY_MODE === 'timer') {
+          document.getElementById('onlyTargetHost').innerHTML = buildPreviewHtml('timer');
+        } else {
+          updateTimerUI();
+        }
+      }, 500);
+    })();
+  </script>
+</body>
+</html>
